@@ -1,0 +1,93 @@
+{% extends "layout.html" %}
+
+{% block body %}
+
+<div class="row">
+                <div class="col-lg-8  offset-lg-2">
+                    <!-- Post content-->
+                    
+                        <!-- Post header-->
+                        <header class="mb-4">
+                            <!-- Post title-->
+                            <h3 class="fw-bolder mb-1">{{article.title}}</h3>
+                            <hr>
+                            <!-- Author -->
+                            <p class="lead">
+                                by 
+                                {{article.author.username}}
+                            </p>
+                            <hr>
+                            <!-- Post meta content-->
+                            <div class="text-muted fst-italic mb-2">{{article.created_date}}</div>
+                            
+                        </header>
+                        <!-- Preview image figure-->
+                        {% if article.article_image %}
+                        <div class="text-center">
+                         <img class="img-fluid rounded" src="{{article.article_image.url}}" alt="..." />
+                         </div>
+                        {% endif %}
+                      
+                        <!-- Post content--> 
+                        <hr>
+                    <p class="lead">
+                        {{article.content|safe}}
+                    </p>  
+                    <h4> Yorumlar</h4>
+                    {% if comments %} 
+                        {% for comment in comments %}
+                        <hr>
+                            <div class="media mb-3">
+                                <img class="d-flex mr3 rounded-circle" src="https://www.shutterstock.com/image-vector/default-avatar-profile-icon-vector-600nw-1745180411.jpg"  width="50" height="50">
+                                <div class="media-body">
+                                    <h5 class="mt-0">{{comment.comment_author}}</h5>
+                                    {{comment.comment_date}}
+                                    <br>
+                                    {{comment.comment_content}}
+                                </div>
+                            </div>
+                        {% endfor %}
+                   
+                        
+                    {% else %}
+                    <div class="alert alert-danger">
+                        Bu makaleye herhangi bir yorum yazılmamış, ilk yorumu yazan siz olun
+                    </div>
+                    {% endif %}
+                    
+                    <div class="card my-4">
+        <h5 class="card-header"> Yorum Ekle:</h5>
+        <div class="card-body">
+            <form method = "post"  action = "{% url 'article:comment' article.id %}">
+                {% csrf_token %}
+                 <div class="form-group">
+                 <label for="formGroupExampleInput">İsim</label>
+                 <input name="comment_author" type="text" class="form-control" id="formGroupExampleInput" placeholder="İsminizi Girin">
+                 </div>
+                <div class="form-group">
+                    <label for="formGroupExampleInput">Yorum</label>
+                    <textarea name="comment_content" class="form-control" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Ekle</button>
+            </form>
+        </div>
+
+      </div>
+
+
+
+
+
+
+
+
+
+
+
+                   
+                </div>
+</div>
+                
+      
+
+{% endblock body %}

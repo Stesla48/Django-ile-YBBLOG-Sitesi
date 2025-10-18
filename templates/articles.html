@@ -1,0 +1,69 @@
+{% extends "layout.html" %}
+
+{% block body %}
+
+<div class="container" style="margin-top: 100px; margin-bottom: 100px;">
+    <div class="row">
+            <div class="col-lg-8 offset-lg-2">  
+                <h2>Makaleler</h2>
+                <hr>
+                <br>
+                <form>
+                 {% csrf_token %} 
+                <input type="text" name = "keyword" class="input-sm" maxlength="64" placeholder="Ara...">
+              <button type="submit" class="btn btn-danger">Ara</button>
+            </form>
+            </div>
+    </div>
+    {% if article %}
+    
+
+        {% for article in article %}
+        <div class="row">
+            <div class="col-lg-8 offset-lg-2">  
+               
+                
+            <br>
+                <article>
+                    <!-- Post header -->
+                    <header class="mb-4">
+                        <a href="{% url 'article:detail' article.id %}"> 
+
+                            <h2 class="fw-bolder mb-1">{{ article.title }}</h2>
+                        </a>
+                        <hr>
+                        <p class="lead"> {{ article.author.username }} tarafından yayınlandı.</p>
+                        <hr>
+                        <div class="text-muted fst-italic mb-2">{{ article.created_date }}</div>
+                    </header>
+
+                    <!-- Preview image -->
+                    {% if article.article_image %}
+                    <div class="text-center mb-3">
+                        <a href="{% url 'article:detail' article.id %}">
+                            <img class="img-fluid rounded" src="{{ article.article_image.url }}" alt="">
+                        </a>
+                    </div>
+                    {% endif %}
+
+                    <!-- Post content -->
+                    <p class="lead">{{ article.content|safe|truncatewords:50 }}</p>
+                    <br>
+
+                    <a style="float: right;" href="{% url 'article:detail' article.id %}" class="btn btn-danger">Devamını Oku...</a>
+                    <br>
+                    <hr>
+                </article>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+    <br>
+    <div class="alert alert-danger text-center">
+        
+        Makale Bulunamadı
+    </div>
+    {% endif %}
+</div>
+
+{% endblock body %}
